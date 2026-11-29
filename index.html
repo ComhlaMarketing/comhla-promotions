@@ -503,7 +503,7 @@ function campCard(c){const n=campOffers(c).length;return `<article class="fc cc"
 <div class="chips"><span class="chip t2">Tier 2</span><span class="chip ca">CA</span><span class="chip or">Our campaign</span><span class="chip fix">${campGaps(c)} to fix</span></div>
 <div class="hx">${esc(c.hx)}</div><h3>${esc(c.name)}</h3><div class="meta">${n} offer${n>1?'s':''} inside · text and email planned ${esc(c.wave)}</div>
 <div class="sayl"><b>Say this at the counter</b>&#8220;${esc(c.desk)}&#8221;</div><div class="ins">${insRows(c)}</div>
-<div class="acts"><button class="btn" data-camp="${c.k}">The campaign &#8594;</button><button class="btn ghost" data-camp="${c.k}" data-tab="say">Text and email</button><a class="btn ghost" href="${c.poster}" target="_blank" rel="noopener" style="text-decoration:none">${c.final?'Poster':'Poster (draft)'}</a></div></div></article>`}
+<div class="acts"><button class="btn" data-camp="${c.k}">The campaign &#8594;</button><button class="btn ghost" data-camp="${c.k}" data-tab="say">Text and email</button>${c.poster?`<a class="btn ghost" href="${c.poster}" target="_blank" rel="noopener" style="text-decoration:none">${c.final?'Poster':'Poster (draft)'}</a>`:''}</div></div></article>`}
 const sayBlk=(t)=>`<div class="say"><div class="tx"><p>${esc(t)}</p><button class="cp" data-cp="1">Copy</button></div></div>`;
 function shell(head,panes,tabs,tab){document.getElementById('dh').innerHTML=`<button class="x" id="dx" aria-label="Close">&#215;</button>${head}<div class="dt">${tabs.map(t=>`<button data-tab2="${t[0]}">${t[1]}</button>`).join('')}<button data-print="1" style="margin-left:auto">Print</button></div>`;
   document.getElementById('db').innerHTML=panes;setTab(tab||tabs[0][0]);document.getElementById('dw').classList.add('on');document.getElementById('ov').classList.add('on');document.getElementById('dw').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
@@ -604,5 +604,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 render();
+// Any file listed here that isn't uploaded to files/ yet shows as "to come" instead of a broken link
+(function(){var seen={},list=[],plist=[];function walk(x){if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(typeof x.url==='string'&&x.url.indexOf('files/')===0)list.push(x);if(typeof x.poster==='string'&&x.poster.indexOf('files/')===0)plist.push(x);for(var k in x)walk(x[k])}}walk(B);
+var urls=[...new Set(list.map(function(f){return f.url}).concat(plist.map(function(c){return c.poster})))];
+Promise.all(urls.map(function(u){return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){seen[u]=r.ok}).catch(function(){seen[u]=false})})).then(function(){var n=0;list.forEach(function(f){if(seen[f.url]===false){delete f.url;f.gap=f.gap||'file not uploaded to the page yet';f.who=f.who||'Marketing';n++}});plist.forEach(function(c){if(seen[c.poster]===false){c.poster='';n++}});if(n)render()})})();
 if(location.hash.startsWith('#o_'))openDrawer(location.hash.slice(3),'brief');
 </script></body></html>
