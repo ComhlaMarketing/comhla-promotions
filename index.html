@@ -609,4 +609,14 @@ render();
 var urls=[...new Set(list.map(function(f){return f.url}).concat(plist.map(function(c){return c.poster})))];
 Promise.all(urls.map(function(u){return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){seen[u]=r.ok}).catch(function(){seen[u]=false})})).then(function(){var n=0;list.forEach(function(f){if(seen[f.url]===false){delete f.url;f.gap=f.gap||'file not uploaded to the page yet';f.who=f.who||'Marketing';n++}});plist.forEach(function(c){if(seen[c.poster]===false){c.poster='';n++}});if(n)render()})})();
 if(location.hash.startsWith('#o_'))openDrawer(location.hash.slice(3),'brief');
+</script>
+<script>
+/* Embedded in Rocketspark: tell the parent page how tall we are, and keep the pop-out panel inside the part of the frame that is on screen. */
+(function(){if(window.parent===window)return;
+var last=0;function send(){var b=document.body,h=Math.ceil(Math.max(b.scrollHeight,b.offsetHeight));if(h!==last){last=h;parent.postMessage({cvpH:h},'*')}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);setInterval(send,1000);window.addEventListener('load',send);send();
+var st=document.createElement('style');document.head.appendChild(st);
+window.addEventListener('message',function(e){var v=e.data&&e.data.cvpView;if(!v)return;var t=Math.max(0,Math.round(v.top)),h=Math.max(300,Math.round(v.h));
+st.textContent='.ov,.dw{top:'+t+'px!important;bottom:auto!important;height:'+h+'px!important}'});
+parent.postMessage({cvpReady:1},'*')})();
 </script></body></html>
