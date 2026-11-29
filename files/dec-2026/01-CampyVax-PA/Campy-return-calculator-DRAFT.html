@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Campy return</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@300;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--tl:#04475A;--pp:#F4EFE4;--or:#FF6A13;--ink:#062B37;--mut:#4B5F67;--line:#D9D1BE;--card:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pp);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.disp{font-family:Outfit,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:-0.035em;line-height:.98;margin:0}
+.lt{font-weight:300}
+.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px}
+header{background:var(--tl);color:var(--pp);padding:22px 0 30px;position:relative;overflow:hidden}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header .chip.a{background:var(--pp);color:var(--tl)}
+header .chip.b{background:var(--or);color:var(--ink)}
+header h1.disp{font-weight:900;font-size:clamp(46px,11vw,84px);margin-top:28px}
+header p{font-size:clamp(17px,2.6vw,20px);max-width:34em;margin:14px 0 0}
+header svg.lines{display:block;margin-top:22px;width:100%;height:auto}
+.logo{display:block;height:auto}
+main{padding:8px 0 40px}
+section{margin-top:28px}
+.h{display:flex;gap:12px;align-items:baseline;margin:0 0 12px}
+.h b{font-family:Outfit,'Arial Black',sans-serif;font-weight:900;font-size:28px;color:var(--or)}
+.h span{font-family:Outfit,'Arial Black',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.02em;color:var(--tl)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);padding:12px 14px}
+label.f span{font-size:14px;font-weight:700;color:var(--tl)}
+label.f small{font-size:12.5px;color:var(--mut);font-weight:500}
+.inp{display:flex;align-items:baseline;gap:4px;border-bottom:2px solid var(--tl)}
+.inp em{font-style:normal;font-weight:700;color:var(--mut);font-size:20px}
+input[type=number]{width:100%;border:0;background:transparent;font:800 28px/1.2 Outfit,'Arial Black',sans-serif;color:var(--ink);padding:4px 0;outline:none;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]:focus{color:var(--tl)}
+.out{background:var(--tl);color:var(--pp);padding:18px 20px;margin-top:12px}
+.out .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFB27F}
+.out .big{font-family:Outfit,'Arial Black',sans-serif;font-weight:900;font-size:clamp(40px,9vw,64px);line-height:1;letter-spacing:-.03em;margin:6px 0 4px}
+.out .sub{font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.two .out{margin-top:0}
+.out.lite{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.out.lite .k{color:var(--or)}
+.out.lite .big{color:var(--tl)}
+.hero{background:var(--or);color:var(--ink);padding:20px 22px;margin-top:12px}
+.hero .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero .big{font-family:Outfit,'Arial Black',sans-serif;font-weight:900;font-size:clamp(34px,8vw,56px);line-height:1;text-transform:uppercase;letter-spacing:-.03em;margin:8px 0 6px}
+.hero .big .lt{font-weight:300}
+.slide{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.slide .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;color:var(--tl)}
+.slide .row output{font-family:Outfit,'Arial Black',sans-serif;font-weight:900;font-size:34px;color:var(--ink)}
+input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--or);height:28px}
+.scale{position:relative;height:46px;font-size:12px;color:var(--mut)}
+.scale i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;text-align:center;white-space:nowrap}
+.scale i::before{content:"";display:block;width:2px;height:12px;margin:0 0 3px 5px;background:currentColor}
+.scale i[style*='-50%']::before{margin:0 auto 3px}
+.scale i[style*='100%']::before{margin:0 5px 3px auto}
+.scale .be{color:var(--tl);font-weight:800}
+.scale .pi{color:var(--or);font-weight:800}
+.note{font-size:14.5px;color:var(--mut);margin-top:10px}
+.research{background:var(--ink);color:var(--pp);padding:18px 20px;font-size:15.5px;margin-top:12px}
+.research b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFB27F;margin-bottom:6px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.btn{display:flex;flex-direction:column;gap:2px;padding:16px 18px;text-decoration:none;font-weight:800;font-size:19px;border:2px solid var(--tl);color:var(--tl);background:var(--card)}
+.btn small{font-weight:500;font-size:14px;color:var(--mut)}
+.btn.p{background:var(--tl);color:var(--pp)}
+.btn.p small{color:#CFE0E4}
+footer{border-top:2px solid var(--line);margin-top:34px;padding:18px 0 40px;font-size:13px;color:var(--mut)}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.out .big,.hero .big{transition:color .2s}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><span class="chip a">THE CAMPY RETURN</span><span class="chip b">FOR SHEEP FARMERS</span></div>
+<h1 class="disp">What’s your<br><span class="lt">gap worth?</span></h1>
+<p>Lambs your ewes scan with and don’t tail are money gone. Put in your own numbers and see what a Campy booster for your mixed-age ewes has to do to pay for itself.</p>
+<svg class="lines" viewBox="0 0 720 120" aria-hidden="true"><path d="M 0 8 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 17 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 26 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 35 H 330 Q 342 35 342 47 V 120" fill="none" stroke="#FF6A13" stroke-width="4.5"/><path d="M 0 44 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 53 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 62 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 71 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 80 H 450 Q 462 80 462 92 V 120" fill="none" stroke="#FF6A13" stroke-width="4.5"/><path d="M 0 89 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 98 H 720" stroke="#F4EFE4" stroke-width="4.5"/><path d="M 0 107 H 720" stroke="#F4EFE4" stroke-width="4.5"/></svg>
+</div>
+</header>
+<main class="wrap">
+<section>
+<div class="h"><b>1</b><span>Your flock</span></div>
+<div class="grid">
+<label class="f"><span>Mixed-age ewes going to the ram</span><div class="inp"><input type="number" id="ewes" inputmode="numeric" min="0" step="10" value="1000"></div></label>
+<label class="f"><span>Scanning, last season</span><div class="inp"><input type="number" id="scan" inputmode="decimal" min="0" step="1" value="160"><em>%</em></div></label>
+<label class="f"><span>Tailing, last season</span><div class="inp"><input type="number" id="tail" inputmode="decimal" min="0" step="1" value="135"><em>%</em></div></label>
+</div>
+<div class="out"><div class="k">The gap: lambs lost between scanning and tailing</div><div class="big" id="gap">250</div><div class="sub" id="gapsub">1,600 scanned, 1,350 tailed. That is 25 lambs for every 100 ewes.</div></div>
+</section>
+<section>
+<div class="h"><b>2</b><span>Your money</span></div>
+<div class="grid">
+<label class="f"><span>What a lamb is worth to you at tailing</span><div class="inp"><em>$</em><input type="number" id="val" inputmode="decimal" min="0" step="5" value="120"></div><small>Your number, not ours.</small></label>
+<label class="f"><span>Price of a Campy dose, incl GST</span><div class="inp"><em>$</em><input type="number" id="dose" inputmode="decimal" min="0" step="0.05" value="1.30"></div><small>Ask your clinic for yours.</small></label>
+</div>
+<div class="two">
+<div class="out"><div class="k">What the gap costs you</div><div class="big" id="gapc">$30,000</div><div class="sub">every season</div></div>
+<div class="out lite"><div class="k">A booster for every mixed-age ewe</div><div class="big" id="cost">$1,300</div><div class="sub">plus a yarding, unless it goes in with another job</div></div>
+</div>
+<div class="hero"><div class="k">Where it pays for itself</div><div class="big" id="be">11 lambs. <span class="lt">1.1 per 100 ewes.</span></div><div id="besub">Save 11 more lambs to tailing and the booster has paid for itself. Every lamb after that is yours.</div></div>
+</section>
+<section>
+<div class="h"><b>3</b><span>What if?</span></div>
+<div class="slide">
+<div class="row"><span>If the booster saved this many lambs per 100 ewes</span><output id="liftv">3</output></div>
+<input type="range" id="lift" min="0" max="15" step="0.5" value="3" aria-label="Extra lambs per 100 ewes">
+<div class="scale" id="scale"></div>
+<div class="two" style="margin-top:6px">
+<div class="out lite"><div class="k">Extra lambs tailed</div><div class="big" id="xl">30</div><div class="sub" id="xv">worth $3,600</div></div>
+<div class="out"><div class="k">Left after the booster</div><div class="big" id="net">$2,300</div><div class="sub" id="roi">$2.77 back for every $1</div></div>
+</div>
+<p class="note">Move the slider to see the range. Nobody can promise you a number: your vet will look at your flock, your history and your Campy programme with you.</p>
+</div>
+<div class="research"><b>What the research says so far</b>MSD’s pilot on 11 Northern Southland farms found about 9% more lambs tailed where mixed-age ewes had a pre-mating booster, with no difference at scanning. These are early results that did not reach statistical significance. Final results are due in 2027. Your farm will be different.</div>
+</section>
+<section>
+<div class="h"><b>4</b><span>Your next step</span></div>
+<div class="cta">
+<a class="btn p" href="#book" id="book">Talk it through with your vet<small>Bring these numbers to your pre-tup flock review.</small></a>
+<a class="btn" href="#enter" id="enter">Enter the COBB BBQ draw<small>Two minutes on how you run Campy. No purchase needed. Closes 31 March.</small></a>
+</div>
+<p class="note">Three COBB Grill Gas+ BBQ packages to win, one each for Northern, Central and Southland. Draw 7 April 2027. Terms and privacy notice at the entry link.</p>
+</section>
+<footer>
+<div class="row"><img class="logo" src="data:image/png;base64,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" alt="Comhla Vet" width="170"><span>Your vet decides what suits your flock.</span></div>
+<p>Campyvax4 is a Restricted Veterinary Medicine. Available only under veterinary authorisation. ACVM No. A9535. The numbers on this page are your own and are not a forecast. Nothing you type here is sent anywhere or stored.</p>
+</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const nz = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-NZ', {minimumFractionDigits: d, maximumFractionDigits: d});
+const money = n => (n < 0 ? '−$' : '$') + nz(Math.abs(Math.round(n)));
+const PILOT = 12.6;
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+function draw() {
+  const ewes = num('ewes'), scan = num('scan'), tail = num('tail'), val = num('val'), dose = num('dose'), lift = num('lift');
+  const scanned = ewes * scan / 100, tailed = ewes * tail / 100, gap = Math.max(0, scanned - tailed);
+  $('gap').textContent = nz(Math.round(gap));
+  $('gapsub').textContent = nz(Math.round(scanned)) + ' scanned, ' + nz(Math.round(tailed)) + ' tailed. That is ' + nz(Math.max(0, scan - tail), (scan - tail) % 1 ? 1 : 0) + ' lambs for every 100 ewes.';
+  $('gapc').textContent = money(gap * val);
+  const cost = ewes * dose; $('cost').textContent = money(cost);
+  if (val > 0 && ewes > 0) {
+    const be = cost / val, per = 100 * dose / val;
+    $('be').innerHTML = nz(Math.ceil(be)) + (Math.ceil(be) === 1 ? ' lamb. ' : ' lambs. ') + '<span class="lt">' + nz(per, per < 10 ? 1 : 0) + ' per 100 ewes.</span>';
+    $('besub').textContent = 'Save ' + nz(Math.ceil(be)) + ' more ' + (Math.ceil(be) === 1 ? 'lamb' : 'lambs') + ' to tailing and the booster has paid for itself. Every lamb after that is yours.';
+    marks(per);
+  } else { $('be').textContent = 'Add your numbers'; $('besub').textContent = 'Put in your ewes and what a lamb is worth to you.'; marks(null); }
+  $('liftv').textContent = nz(lift, lift % 1 ? 1 : 0);
+  const xl = ewes * lift / 100, xv = xl * val, net = xv - cost;
+  $('xl').textContent = nz(Math.round(xl)); $('xv').textContent = 'worth ' + money(xv);
+  $('net').textContent = money(net);
+  $('roi').textContent = cost > 0 ? (net >= 0 ? '$' + nz(xv / cost, 2) + ' back for every $1' : 'Short of paying for itself') : '';
+}
+function marks(per) {
+  const max = 15, f = v => Math.min(1, Math.max(0, v / max));
+  const mk = (v, cls, t) => '<i class="' + cls + '" style="left:' + (f(v) * 100) + '%;transform:translateX(' + (f(v) < 0.18 ? '-6px' : f(v) > 0.82 ? 'calc(-100% + 6px)' : '-50%') + ');text-align:' + (f(v) < 0.18 ? 'left' : f(v) > 0.82 ? 'right' : 'center') + '">' + t + '</i>';
+  let h = '';
+  if (per !== null) h += mk(per, 'be', 'pays for itself at ' + nz(per, 1));
+  h += mk(PILOT, 'pi', 'MSD pilot, early: ' + nz(PILOT, 1));
+  $('scale').innerHTML = h;
+}
+['ewes', 'scan', 'tail', 'val', 'dose', 'lift'].forEach(id => $(id).addEventListener('input', draw));
+draw();
+</script>
+</body>
+</html>
