@@ -625,7 +625,11 @@ if(location.hash.startsWith('#o_'))openDrawer(location.hash.slice(3),'brief');
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const d=(s)=>{if(!s)return'';const[y,m,dd]=s.split('-').map(Number);return dd+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]+(y!==2026?' '+y:'')};
 const q=t=>String(t||'').replace(/^"|"$/g,'').replace(/^“|”$/g,'');
+function brandBits(){let font='';try{font=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(x){return []}}).filter(r=>r.type===5).map(r=>r.cssText).join('\n')}catch(x){}
+  const li=document.querySelector('.hero svg.lines');const lg=document.querySelector('.hero img');
+  return{font,lines:li?li.outerHTML.replace('<svg','<svg preserveAspectRatio="xMaxYMin slice"'):'',logo:lg?lg.src:''}}
 function build(){
+  const brand=brandBits();
   const c=(typeof clinic!=='undefined'&&clinic)?clinic:null;
   const name=c?B.names[c]:'All clinics';
   const spf=(typeof sp!=='undefined'&&sp!=='all')?sp:null;
@@ -636,15 +640,15 @@ function build(){
   const byEnd=(a,b)=>(a.end||'').localeCompare(b.end||'')||a.name.localeCompare(b.name);
   const card=o=>{
     const tillGap=o.till&&/^Not confirmed/.test(o.till);
-    return `<div class="o"><h3>${e(o.name)}</h3>
+    return `<div class="o ${o.sp==='pa'?'pa':''}"><h3>${e(o.name)}</h3>
 <table>
 <tr><th>Client gets</th><td>${e(o.gets)}${o.fine?`<div class="sm">${e(o.fine)}</div>`:''}</td></tr>
 <tr><th>Runs</th><td>${e(d(o.start))} to <b>${e(d(o.end))}</b>${c?'':` <span class="sm">· ${e(o.clinics.map(x=>B.names[x]).join(', '))}</span>`}</td></tr>
 <tr><th>Say</th><td class="say">“${e(q(o.say))}”</td></tr>
 ${(o.dont||[]).map(x=>`<tr><th>Don’t</th><td>${e(x)}</td></tr>`).join('')}
 ${o.rx?`<tr><th>Note</th><td>Prescription product. Clients talk to the vet team first.</td></tr>`:''}
-${tillGap?`<tr><th>Till</th><td>Check the price in the system before you promote it.</td></tr>`:''}
-${o.check?`<tr><th>Check</th><td>Still being confirmed: ${e(o.check)} Ask your manager.</td></tr>`:''}
+${tillGap?`<tr class="warn"><th>Till</th><td>Check the price in the system before you promote it.</td></tr>`:''}
+${o.check?`<tr class="warn"><th>Check</th><td>Still being confirmed: ${e(o.check)} Ask your manager.</td></tr>`:''}
 </table></div>`};
   const grp=(title,list)=>list.length?`<h2>${title}</h2>`+list.sort(byEnd).map(card).join(''):'';
   const shown=new Set(cli.concat(know,deals).map(o=>o.id));
@@ -652,33 +656,43 @@ ${o.check?`<tr><th>Check</th><td>Still being confirmed: ${e(o.check)} Ask your m
   const now=new Date();const printed=now.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][now.getMonth()]+' '+now.getFullYear();
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Counter sheet · ${e(name)} · December 2026</title>
 <style>
-@page{size:A4;margin:14mm 14mm 16mm}
-*{box-sizing:border-box}
-body{margin:0;padding:20px;font:12pt/1.35 Arial,Helvetica,sans-serif;color:#000;background:#fff}
-.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:8px;margin-bottom:6px}
-h1{font-size:22pt;margin:0}
-.top .r{text-align:right;font-size:10pt}
-.intro{font-size:11.5pt;margin:6px 0 4px}
-h2{font-size:15pt;margin:18px 0 6px;padding:4px 8px;background:#e6e6e6;break-after:avoid}
-.o{border:1.5px solid #000;border-radius:4px;padding:8px 10px;margin:0 0 8px;break-inside:avoid}
-h3{font-size:14.5pt;margin:0 0 4px}
+${brand.font}
+@page{size:A4;margin:12mm 12mm 14mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;padding:20px;font:11.5pt/1.4 Inter,Arial,Helvetica,sans-serif;color:#062B37;background:#fff}
+.hd{position:relative;overflow:hidden;background:#04475A;color:#F4EFE4;border-radius:10px;padding:16px 20px 18px;margin-bottom:10px}
+.hd .lines{position:absolute;right:-30px;top:-10px;width:230px;height:190px;opacity:.95}
+.hd .logo{width:150px;display:block;margin-bottom:12px;position:relative}
+.hd .kick{font:700 9pt/1 Outfit,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FF6A13;position:relative}
+h1{font:800 24pt/1.05 Outfit,Arial,sans-serif;margin:4px 0 0;position:relative;max-width:72%}
+h1 span{color:#FF6A13}
+.hd .r{position:relative;font-size:9.5pt;margin-top:8px;opacity:.9}
+.intro{font-size:11pt;margin:8px 0 4px;padding:8px 12px;background:#F4EFE4;border-radius:8px}
+h2{font:800 14.5pt/1.2 Outfit,Arial,sans-serif;color:#04475A;margin:18px 0 8px;padding:0 0 4px;border-bottom:3px solid #FF6A13;break-after:avoid}
+.o{border:1px solid #cfdde2;border-left:6px solid #04475A;border-radius:8px;padding:8px 12px;margin:0 0 8px;break-inside:avoid;background:#fff}
+.o.pa{border-left-color:#0a6e8a}
+h3{font:700 13.5pt/1.2 Outfit,Arial,sans-serif;margin:0 0 4px;color:#04475A}
 table{border-collapse:collapse;width:100%}
-th{text-align:left;vertical-align:top;width:92px;font-size:10.5pt;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px 3px 0;color:#333}
+th{text-align:left;vertical-align:top;width:92px;font:700 8.5pt/1.3 Outfit,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:5px 8px 3px 0;color:#5b6a70}
 td{padding:3px 0;vertical-align:top}
-td.say{font-size:12.5pt;font-weight:bold}
-.sm{font-size:10pt;color:#333}
-.deal li{margin:3px 0}
-.dates td{border-bottom:1px solid #999;padding:4px 6px}
-.dates td.dd{white-space:nowrap;font-weight:bold;width:150px}
+td.say{font-size:12pt;font-weight:bold;color:#062B37;background:#FFF1E8;border-left:3px solid #FF6A13;padding:4px 8px}
+tr.warn th{color:#a86a00}tr.warn td{color:#7a4d00}
+.sm{font-size:9.5pt;color:#5b6a70}
+.deal{margin:0;padding-left:18px}.deal li{margin:3px 0}
+.dates{border:1px solid #cfdde2;border-radius:8px;overflow:hidden}
+.dates td{border-bottom:1px solid #e3ecef;padding:5px 8px}
+.dates tr:nth-child(odd) td{background:#F4EFE4}
+.dates td.dd{white-space:nowrap;font-weight:700;width:150px;color:#04475A}
 .sign{break-inside:avoid}
-.sign td{border:1px solid #000;height:30px;padding:4px 8px}
-.sign th{border:1px solid #000;padding:4px 8px;width:auto;color:#000}
-.bar{position:sticky;top:0;background:#ffe14d;padding:10px 14px;margin:-20px -20px 16px;display:flex;gap:12px;align-items:center;font-family:Arial,sans-serif;font-size:12pt}
-.bar button{font:bold 12pt Arial,sans-serif;padding:8px 16px;border:0;border-radius:6px;background:#000;color:#fff;cursor:pointer}
+.sign td{border:1px solid #9bb3bb;height:30px;padding:4px 8px}
+.sign th{border:1px solid #9bb3bb;padding:5px 8px;width:auto;color:#F4EFE4;background:#04475A}
+.ft{margin-top:14px;padding-top:6px;border-top:1px solid #cfdde2;font-size:8.5pt;color:#5b6a70;display:flex;justify-content:space-between}
+.bar{position:sticky;top:0;z-index:5;background:#FF6A13;color:#fff;padding:10px 14px;margin:-20px -20px 16px;display:flex;gap:12px;align-items:center;font-family:Arial,sans-serif;font-size:12pt}
+.bar button{font:bold 12pt Arial,sans-serif;padding:8px 16px;border:0;border-radius:6px;background:#04475A;color:#fff;cursor:pointer}
 @media print{.bar{display:none}body{padding:0}}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Print or save as PDF</button><span>Tip: choose “Save as PDF” as the printer to keep a copy.</span></div>
-<div class="top"><div><div style="font-size:11pt;font-weight:bold">COMHLA VET · COUNTER SHEET</div><h1>${e(name)}: December offers${spf?` (${spf==='ca'?'companion animal':'production animal'})`:''}</h1></div><div class="r">Printed ${e(printed)}<br>Keep by the till</div></div>
+<div class="hd">${brand.lines}${brand.logo?`<img class="logo" src="${brand.logo}" alt="Comhla Vet">`:''}<div class="kick">Counter sheet · keep by the till</div><h1>${e(name)}: <span>December offers</span>${spf?` <small style="font-size:12pt;font-weight:600">(${spf==='ca'?'companion animal':'production animal'})</small>`:''}</h1><div class="r">Printed ${e(printed)}</div></div>
 <p class="intro">What to offer clients this month, and what to say. If a client asks something not on this sheet, check with the vet team or your clinic manager.</p>
 ${grp('Companion animal: offers for clients',cli.filter(o=>o.sp==='ca'))}
 ${grp('Production animal: offers for clients',cli.filter(o=>o.sp==='pa'))}
@@ -686,6 +700,7 @@ ${grp('Changes to know about',know)}
 ${deals.length?`<h2>Stock deals for the clinic only</h2><p class="sm" style="margin:0 0 6px">No discount for clients on these. Don’t offer them at the counter.</p><ul class="deal">${deals.map(o=>`<li><b>${e(o.name)}</b>${o.dont&&o.dont.length?`. Don\u2019t: ${e(o.dont[0])}`:''}</li>`).join('')}</ul>`:''}
 ${dates?`<h2>Key dates</h2><table class="dates">${dates}</table>`:''}
 <div class="sign"><h2>I have read this sheet</h2><table><tr><th>Name</th><th>Date</th><th>Name</th><th>Date</th></tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(6)}</table></div>
+<div class="ft"><span>Comhla Vet · Clinic promotions · December 2026</span><span>Questions? Ask your clinic manager</span></div>
 </body></html>`;
 }
 document.getElementById('csb').addEventListener('click',function(){
