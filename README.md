@@ -1,5 +1,9 @@
 # Comhla Vet promotions page
 
+> **1 December 2026: this page is now Georgie's master version.**
+> `index.html` is one built page, and it no longer reads `data.js`. Editing `data.js` changes nothing on the website.
+> Changes to the page go through Georgie. File links on the page open the Marketing team SharePoint folder, not the `files/` folder here.
+
 The monthly clinic promotions page. GitHub Pages publishes it at
 **https://nexeussupply.github.io/comhla-promotions/**, and the Comhla Vet Rocketspark site
 shows it through a Code block (see `rocketspark-code-block.html`). Any change saved here
