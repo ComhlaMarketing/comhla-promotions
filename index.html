@@ -126,6 +126,7 @@ ol.do{margin:0 0 12px;padding-left:20px}ol.do li{margin:4px 0}
 .ft .sz{white-space:nowrap;color:var(--grey);font-size:12.5px}
 .ft a.op{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:8px;padding:6px 12px;white-space:nowrap}
 .ft a.op:hover{background:var(--teal2)}
+.ft button.op{background:#fff;color:var(--teal);border:2px solid var(--teal);font-weight:700;font-size:13px;border-radius:8px;padding:4px 12px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .ft .gp td{background:var(--neon);color:#04475A}.ft .gp .nm{color:#04475A;font-weight:800}.ft .gp .us{color:#04475A;font-weight:600}
 .ft .gp .who{font-size:12px;color:#04475A;font-weight:700;white-space:nowrap}
 .nofiles{font-size:14px;color:var(--grey);margin:0 0 14px}
@@ -263,6 +264,7 @@ section.fix{background:var(--tl);color:var(--pp);padding:22px 24px}
 .fx b{color:var(--pp)}.fx .g{background:var(--neon);color:#04475A;padding:2px 7px;font-weight:600}.fx .w{color:#9fd0dc}
 details.mgr{border-radius:0;border:0;box-shadow:0 14px 30px -22px rgba(6,43,55,.5)}
 /* drawer */
+.pvm{position:fixed;inset:0;z-index:80;background:rgba(6,43,55,.85);display:none;align-items:center;justify-content:center;padding:16px}.pvm.on{display:flex}.pvm .pvb{background:#fff;border-radius:10px;max-width:min(720px,100%);max-height:100%;overflow:auto;padding:14px;position:relative}.pvm img{display:block;max-width:100%;max-height:70vh;margin:0 auto;-webkit-user-drag:none;user-select:none}.pvm pre{white-space:pre-wrap;font:inherit;margin:0}.pvm .pvh{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.pvm .pvh b{font-size:15px}.pvm .pvx{border:0;background:#eef2f3;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}.pvm .pvn{font-size:13px;color:#4b5b61;margin:10px 0 0}.us .soc{display:block;color:#a14a00;font-size:12px;margin-top:2px}
 .ov{position:fixed;inset:0;background:rgba(6,43,55,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .ov.on{opacity:1;pointer-events:auto}
 .dw{position:fixed;top:0;right:0;bottom:0;width:min(980px,96vw);background:var(--pp);z-index:61;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(6,43,55,.3)}
@@ -388,6 +390,7 @@ details.mgr{border-radius:0;border:0;box-shadow:0 14px 30px -22px rgba(6,43,55,.
 <footer>Built from Marketing's December promotions document, Supply Chain's NEW Comms &amp; Promotions sheet and the files in SharePoint (Comhla Marketing team › Cycle Packs › December 2026), as at 29 November 2026. Clinical sign-off stays a gate: nothing clinical goes to clients until Shane has signed it. Delicate Care food does not need his sign-off.</footer>
 </main>
 <div class="ov" id="ov"></div>
+<div class="pvm" id="pvm" role="dialog" aria-modal="true"><div class="pvb"><div class="pvh"><b id="pvt"></b><button class="pvx" id="pvx">Close</button></div><div id="pvc"></div><p class="pvn">Preview only. Central marketing posts this on your clinic's social pages, so there's nothing to download.</p></div></div>
 <aside class="dw" id="dw" aria-hidden="true"><div class="dh" id="dh"></div><div class="db" id="db"></div></aside>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
@@ -423,10 +426,13 @@ function fileTable(o){const f=filesFor(o);
   if(!f){const grp=[];o.clinics.forEach(c=>{const L=filesForC(o,c),k=JSON.stringify(L);const g=grp.find(x=>x.k===k);g?g.c.push(c):grp.push({k,c:[c],L})});
     return '<p class="nofiles">No clinic picked, so here is every clinic’s set. Pick your clinic at the top to see only yours.</p>'+grp.map(g=>(grp.length>1?`<div class="fgrp">${g.c.map(c=>esc(B.names[c])).join(', ')}</div>`:'')+rows(g.L,o)).join('')}
   return rows(f,o)}
+const pvOnly=x=>x.social&&!(B.socialDl||[]).includes(clinic);
+function pvOpen(u,t){const c=document.getElementById('pvc');document.getElementById('pvt').textContent=t;if(/\.txt$/i.test(u)){c.innerHTML='<pre>Loading…</pre>';fetch(u).then(r=>r.text()).then(s=>{c.firstChild.textContent=s}).catch(()=>{c.firstChild.textContent='Could not load the preview.'})}else{c.innerHTML='';const i=new Image();i.src=u;i.alt=t;i.draggable=false;i.oncontextmenu=()=>false;c.appendChild(i)}document.getElementById('pvm').classList.add('on')}
+function pvClose(){document.getElementById('pvm').classList.remove('on');document.getElementById('pvc').innerHTML=''}
 function rows(f,o){
   if(!f.length)return '<p class="nofiles">Nothing to put up for this one.</p>';
   if(!f.length)return '<p class="nofiles">Nothing to put up for this one.</p>';
-  return '<table class="ft">'+f.map(x=>x.url?`<tr><td><div class="nm">${esc(x.t)}</div><div class="us">${esc(x.use)}</div></td><td class="sz">${esc(x.size)}</td><td><a class="op" href="${esc(x.url)}" target="_blank" rel="noopener">${x.size==='Link'?'Open link':'Open'}</a></td></tr>`
+  return '<table class="ft">'+f.map(x=>x.url?`<tr><td><div class="nm">${esc(x.t)}</div><div class="us">${esc(x.use)}${pvOnly(x)?'<span class="soc">Posted by central marketing. Preview only.</span>':''}</div></td><td class="sz">${esc(x.size)}</td><td>${pvOnly(x)?`<button class="op" data-pv="${esc(x.url)}" data-pvt="${esc(x.t)}">Preview</button>`:`<a class="op" href="${esc(x.url)}" target="_blank" rel="noopener">${x.size==='Link'?'Open link':'Open'}</a>`}</td></tr>`
     :`<tr class="gp"><td><div class="nm">${esc(x.t)}</div><div class="us">Coming: ${esc(x.gap)}</div></td><td class="who" colspan="2">${esc(whoTxt(o,x))}</td></tr>`).join('')+'</table>'}
 function sayBox(o){const tabs=[['say','Counter'],['text','Text'],['huddle','Huddle'],['social','Social']].filter(t=>o[t[0]]);if(!tabs.length)return '';
   return `<div class="say" data-o="${o.id}"><div class="tb">${tabs.map((t,i)=>`<button data-t="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('')}</div><div class="tx"><p id="st_${o.id}">${esc(o[tabs[0][0]])}</p><button class="cp" data-cp="${o.id}">Copy</button></div></div>`}
@@ -588,6 +594,8 @@ function setTab(t){document.querySelectorAll('.dpane').forEach(p=>p.classList.to
 function closeDrawer(){document.getElementById('dw').classList.remove('on');document.getElementById('ov').classList.remove('on');document.getElementById('dw').setAttribute('aria-hidden','true');document.body.style.overflow=''}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
 document.addEventListener('click',e=>{
+  const pv=e.target.closest('[data-pv]');if(pv){pvOpen(pv.dataset.pv,pv.dataset.pvt);return}
+  if(e.target.id==='pvx'||e.target.id==='pvm'){pvClose();return}
   const c=e.target.closest('[data-c]');if(c){clinic=c.dataset.c===clinic?null:c.dataset.c;try{clinic?localStorage.setItem('cvClinic',clinic):localStorage.removeItem('cvClinic')}catch(x){}render();return}
   const s=e.target.closest('[data-sp]');if(s){sp=s.dataset.sp;document.querySelectorAll('#sp button').forEach(b=>b.classList.toggle('on',b===s));render();return}
   const ow=e.target.closest('[data-own]');if(ow){ownSel=ow.dataset.own;render();return}
@@ -602,7 +610,7 @@ document.addEventListener('click',e=>{
   const cp=e.target.closest('[data-cp]');if(cp){const box=cp.closest('.say');copy(box.querySelector('p').textContent).then(ok=>{cp.textContent=ok?'Copied':'Select to copy';setTimeout(()=>cp.textContent='Copy',1400)});return}
   const pr=e.target.closest('[data-print]');if(pr){try{window.print()}catch(x){}return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('pvm').classList.contains('on'))pvClose();else closeDrawer()}});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 render();
 // Any file listed here that isn't uploaded to files/ yet shows as "to come" instead of a broken link
@@ -695,6 +703,6 @@ var last=0;function send(){var b=document.body,h=Math.ceil(Math.max(b.scrollHeig
 if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);setInterval(send,1000);window.addEventListener('load',send);send();
 var st=document.createElement('style');document.head.appendChild(st);
 window.addEventListener('message',function(e){var v=e.data&&e.data.cvpView;if(!v)return;var t=Math.max(0,Math.round(v.top)),h=Math.max(300,Math.round(v.h));
-st.textContent='.ov,.dw{top:'+t+'px!important;bottom:auto!important;height:'+h+'px!important}'});
+st.textContent='.ov,.dw,.pvm{top:'+t+'px!important;bottom:auto!important;height:'+h+'px!important}'});
 parent.postMessage({cvpReady:1},'*')})();
 </script></body></html>

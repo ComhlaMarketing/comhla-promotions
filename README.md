@@ -60,3 +60,7 @@ They need a free GitHub account and must accept the email invite.
 
 This repository and everything in `files/` is public. Anyone with the link can see it,
 the same as an unlisted Rocketspark page. Search engines are asked not to index the page.
+
+## Social media assets
+
+Social tiles, story tiles and captions are posted by central marketing. Mark them with `"social": true` in data.js. Clinics listed in `socialDl` (SRV, VO, CHB, BVL, StRV) get the normal Open button; every other clinic, and the all-clinics view, gets a Preview button instead.
