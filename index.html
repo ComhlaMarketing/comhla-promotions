@@ -373,6 +373,7 @@ details.mgr{border-radius:0;border:0;box-shadow:0 14px 30px -22px rgba(6,43,55,.
 <div class="seg" id="sp"><button data-sp="all" class="on">Everything</button><button data-sp="pa">Production animal</button><button data-sp="ca">Companion animal</button></div>
 <input type="search" id="q" placeholder="Search offers and products">
 <button class="gapb" id="gapb">Before you print<i id="gapn"></i></button>
+<button class="gapb" id="csb" title="A plain printout of this month's offers for counter staff">Print counter sheet</button>
 </div></div>
 <main class="wrap">
 <div class="lg" id="legend"></div>
@@ -609,6 +610,83 @@ render();
 var urls=[...new Set(list.map(function(f){return f.url}).concat(plist.map(function(c){return c.poster})))];
 Promise.all(urls.map(function(u){return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){seen[u]=r.ok}).catch(function(){seen[u]=false})})).then(function(){var n=0;list.forEach(function(f){if(seen[f.url]===false){delete f.url;f.gap=f.gap||'file not uploaded to the page yet';f.who=f.who||'Marketing';n++}});plist.forEach(function(c){if(seen[c.poster]===false){c.poster='';n++}});if(n)render()})})();
 if(location.hash.startsWith('#o_'))openDrawer(location.hash.slice(3),'brief');
+</script>
+<script>
+/* Counter sheet: a plain, easy-to-read printout for counter staff without computer access. */
+(function(){
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d=(s)=>{if(!s)return'';const[y,m,dd]=s.split('-').map(Number);return dd+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]+(y!==2026?' '+y:'')};
+const q=t=>String(t||'').replace(/^"|"$/g,'').replace(/^“|”$/g,'');
+function build(){
+  const c=(typeof clinic!=='undefined'&&clinic)?clinic:null;
+  const name=c?B.names[c]:'All clinics';
+  const spf=(typeof sp!=='undefined'&&sp!=='all')?sp:null;
+  const mine=B.offers.filter(o=>(!c||o.clinics.includes(c))&&(!spf||o.sp===spf||o.know));
+  const cli=mine.filter(o=>!o.know&&!o.deal&&o.say);
+  const know=mine.filter(o=>o.know);
+  const deals=mine.filter(o=>o.deal);
+  const byEnd=(a,b)=>(a.end||'').localeCompare(b.end||'')||a.name.localeCompare(b.name);
+  const card=o=>{
+    const tillGap=o.till&&/^Not confirmed/.test(o.till);
+    return `<div class="o"><h3>${e(o.name)}</h3>
+<table>
+<tr><th>Client gets</th><td>${e(o.gets)}${o.fine?`<div class="sm">${e(o.fine)}</div>`:''}</td></tr>
+<tr><th>Runs</th><td>${e(d(o.start))} to <b>${e(d(o.end))}</b>${c?'':` <span class="sm">· ${e(o.clinics.map(x=>B.names[x]).join(', '))}</span>`}</td></tr>
+<tr><th>Say</th><td class="say">“${e(q(o.say))}”</td></tr>
+${(o.dont||[]).map(x=>`<tr><th>Don’t</th><td>${e(x)}</td></tr>`).join('')}
+${o.rx?`<tr><th>Note</th><td>Prescription product. Clients talk to the vet team first.</td></tr>`:''}
+${tillGap?`<tr><th>Till</th><td>Check the price in the system before you promote it.</td></tr>`:''}
+${o.check?`<tr><th>Check</th><td>Still being confirmed: ${e(o.check)} Ask your manager.</td></tr>`:''}
+</table></div>`};
+  const grp=(title,list)=>list.length?`<h2>${title}</h2>`+list.sort(byEnd).map(card).join(''):'';
+  const shown=new Set(cli.concat(know,deals).map(o=>o.id));
+  const dates=(B.dates||[]).filter(x=>x[2].some(id=>shown.has(id))).map(x=>`<tr><td class="dd">${e(d(x[0]))}</td><td>${e(x[1])}</td></tr>`).join('');
+  const now=new Date();const printed=now.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][now.getMonth()]+' '+now.getFullYear();
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Counter sheet · ${e(name)} · December 2026</title>
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font:12pt/1.35 Arial,Helvetica,sans-serif;color:#000;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:8px;margin-bottom:6px}
+h1{font-size:22pt;margin:0}
+.top .r{text-align:right;font-size:10pt}
+.intro{font-size:11.5pt;margin:6px 0 4px}
+h2{font-size:15pt;margin:18px 0 6px;padding:4px 8px;background:#e6e6e6;break-after:avoid}
+.o{border:1.5px solid #000;border-radius:4px;padding:8px 10px;margin:0 0 8px;break-inside:avoid}
+h3{font-size:14.5pt;margin:0 0 4px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;vertical-align:top;width:92px;font-size:10.5pt;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px 3px 0;color:#333}
+td{padding:3px 0;vertical-align:top}
+td.say{font-size:12.5pt;font-weight:bold}
+.sm{font-size:10pt;color:#333}
+.deal li{margin:3px 0}
+.dates td{border-bottom:1px solid #999;padding:4px 6px}
+.dates td.dd{white-space:nowrap;font-weight:bold;width:150px}
+.sign{break-inside:avoid}
+.sign td{border:1px solid #000;height:30px;padding:4px 8px}
+.sign th{border:1px solid #000;padding:4px 8px;width:auto;color:#000}
+.bar{position:sticky;top:0;background:#ffe14d;padding:10px 14px;margin:-20px -20px 16px;display:flex;gap:12px;align-items:center;font-family:Arial,sans-serif;font-size:12pt}
+.bar button{font:bold 12pt Arial,sans-serif;padding:8px 16px;border:0;border-radius:6px;background:#000;color:#fff;cursor:pointer}
+@media print{.bar{display:none}body{padding:0}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">Print or save as PDF</button><span>Tip: choose “Save as PDF” as the printer to keep a copy.</span></div>
+<div class="top"><div><div style="font-size:11pt;font-weight:bold">COMHLA VET · COUNTER SHEET</div><h1>${e(name)}: December offers${spf?` (${spf==='ca'?'companion animal':'production animal'})`:''}</h1></div><div class="r">Printed ${e(printed)}<br>Keep by the till</div></div>
+<p class="intro">What to offer clients this month, and what to say. If a client asks something not on this sheet, check with the vet team or your clinic manager.</p>
+${grp('Companion animal: offers for clients',cli.filter(o=>o.sp==='ca'))}
+${grp('Production animal: offers for clients',cli.filter(o=>o.sp==='pa'))}
+${grp('Changes to know about',know)}
+${deals.length?`<h2>Stock deals for the clinic only</h2><p class="sm" style="margin:0 0 6px">No discount for clients on these. Don’t offer them at the counter.</p><ul class="deal">${deals.map(o=>`<li><b>${e(o.name)}</b>${o.dont&&o.dont.length?`. Don\u2019t: ${e(o.dont[0])}`:''}</li>`).join('')}</ul>`:''}
+${dates?`<h2>Key dates</h2><table class="dates">${dates}</table>`:''}
+<div class="sign"><h2>I have read this sheet</h2><table><tr><th>Name</th><th>Date</th><th>Name</th><th>Date</th></tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(6)}</table></div>
+</body></html>`;
+}
+document.getElementById('csb').addEventListener('click',function(){
+  const html=build();
+  let w=null;try{w=window.open('','_blank')}catch(x){}
+  if(w){w.document.open();w.document.write(html);w.document.close();try{w.focus()}catch(x){}return}
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-9999px';document.body.appendChild(f);f.onload=()=>{try{f.contentWindow.print()}catch(x){}setTimeout(()=>f.remove(),60000)};f.srcdoc=html;
+});
+})();
 </script>
 <script>
 /* Embedded in Rocketspark: tell the parent page how tall we are, and keep the pop-out panel inside the part of the frame that is on screen. */
