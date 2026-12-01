@@ -1,8 +1,15 @@
 # Comhla Vet promotions page
 
-> **1 December 2026: this page is now Georgie's master version.**
-> `index.html` is one built page, and it no longer reads `data.js`. Editing `data.js` changes nothing on the website.
-> Changes to the page go through Georgie. File links on the page open the Marketing team SharePoint folder, not the `files/` folder here.
+> **This page is Georgie Wilson's master version. Do not edit it here.**
+> `index.html` is one built page. It is rebuilt from Georgie's master and replaces whatever is here, so a change made
+> directly to `index.html` is lost at the next publish. `data.js` is no longer read: editing it changes nothing.
+>
+> **Every change needs Georgie's approval.** Send the change to Georgie. It goes into her master, she checks it,
+> and it is published from there. `.github/CODEOWNERS` names the approving account for the branch rule on `main`.
+>
+> **Files.** `files/dec-2026/` is a copy of the December pack in the Marketing team SharePoint
+> (Cycle Packs > December 2026). SharePoint stays the original. The page's file links open the copies here,
+> so clinic staff need no SharePoint login. Anything in this repository can be opened by anyone with the link.
 
 The monthly clinic promotions page. GitHub Pages publishes it at
 **https://nexeussupply.github.io/comhla-promotions/**, and the Comhla Vet Rocketspark site
